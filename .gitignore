@@ -6,3 +6,6 @@ dist/
 .claude/
 context.md
 3D website/
+
+.vercel
+.env*
