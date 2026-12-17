@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.vercel/
+.claude/
+context.md
+3D website/

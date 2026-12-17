@@ -1,0 +1,23 @@
+---
+/**
+ * Section heading. Default: eyebrow + title on the left, supporting text on the right (desktop).
+ * `center` stacks everything in the middle.
+ */
+interface Props { kicker: string; title: string; text?: string; align?: 'split' | 'center' | 'left' }
+const { kicker, title, text, align = 'split' } = Astro.props;
+---
+{align === 'split' ? (
+  <div class="mb-10 grid gap-5 sm:mb-12 lg:grid-cols-2 lg:items-end lg:gap-16">
+    <div>
+      <p class="eyebrow">{kicker}</p>
+      <h2 class="h2 mt-3">{title}</h2>
+    </div>
+    {text && <p class="lead max-w-lg lg:justify-self-end">{text}</p>}
+  </div>
+) : (
+  <div class:list={['mb-10 max-w-2xl sm:mb-12', align === 'center' && 'mx-auto text-center']}>
+    <p class="eyebrow">{kicker}</p>
+    <h2 class="h2 mt-4">{title}</h2>
+    {text && <p class="lead mt-5">{text}</p>}
+  </div>
+)}

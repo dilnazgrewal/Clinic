@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import TreatmentExplorer from '../components/TreatmentExplorer.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABand from '../components/CTABand.astro';
+import VisitMap from '../components/VisitMap.astro';
+import { clinic, doctors } from '../data/clinic';
+import { photos } from '../data/photos';
+import { whatsappLink, hoursSummary } from '../lib/links';
+import { appointmentMessage, emergencyMessage, queryMessage } from '../lib/messages';
+
+const doctor = doctors[0];
+const openDays = hoursSummary().find((r) => r.time !== 'Closed');
+
+const features = [
+  { title: 'Sterilised instruments', text: 'Every instrument is autoclaved and opened in front of you.' },
+  { title: 'Digital X-rays', text: 'Clear images on screen with much lower radiation.' },
+  { title: 'Gentle with all ages', text: 'Patient care for children, adults and senior citizens.' },
+  { title: 'Easy appointments', text: 'Book, ask or reschedule simply on WhatsApp.' },
+];
+
+const welcomePoints = [
+  'Treatment explained before we begin',
+  'Natural teeth saved wherever possible',
+  'A clean, calm and comfortable clinic',
+  'Honest advice, never pressure',
+];
+
+const steps = [
+  { title: 'Contact us', text: 'Message on WhatsApp or call to choose a time.' },
+  { title: 'Meet the doctor', text: 'A careful check-up, with an X-ray only if needed.' },
+  { title: 'Understand your plan', text: 'Your options, visits and cost explained clearly.' },
+  { title: 'Comfortable treatment', text: 'Gentle care, with written aftercare advice.' },
+];
+
+const faqs = [
+  { q: 'Do I need an appointment?', a: 'Booking ahead on WhatsApp means little or no waiting. Walk-ins are seen when a slot is free, and patients in pain are given priority.' },
+  { q: 'How much will my treatment cost?', a: 'It depends on what your tooth needs, so we confirm it after the check-up. You can message us on WhatsApp for a rough estimate before your visit.' },
+  { q: 'Is root canal treatment painful?', a: 'With modern anaesthesia and instruments, most patients say it feels like a normal filling, and it relieves the pain the infection was causing.' },
+  { q: 'Do you see dental emergencies?', a: `Yes. Severe pain, swelling, a broken tooth or an injury are seen as early as possible. ${clinic.emergencyNote}` },
+  { q: 'Do you treat children and elderly patients?', a: 'Yes. We see children from their first tooth, and take extra time and care with senior citizens, including dentures and gum problems.' },
+  { q: 'Which payment methods do you accept?', a: `We accept ${clinic.payments.join(', ')}.` },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<BaseLayout
+  title={`${clinic.name} | Dentist in Jammu`}
+  description="Family dental clinic in Jammu for check-ups, root canal treatment, implants, braces, crowns, wisdom teeth, whitening, children's dentistry and dentures. Book on WhatsApp."
+  schema={[faqSchema]}
+>
+  <!-- HERO -->
+  <section class="relative isolate overflow-hidden bg-footer">
+    <div class="absolute inset-x-0 top-0 -z-20 h-[360px] sm:h-[440px] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[60%]">
+      <Photo src={photos.hero} alt="Dentist explaining a digital scan to a patient" ratio={3 / 2} eager widths={[800, 1280, 1600, 2000]} sizes="(min-width: 1024px) 60vw, 100vw" class="aspect-auto! -scale-x-100 object-[0%_center]" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(19,28,27,0.05)_0%,rgba(19,28,27,0.55)_200px,#131c1b_360px)] sm:bg-[linear-gradient(180deg,rgba(19,28,27,0.05)_0%,rgba(19,28,27,0.55)_260px,#131c1b_440px)] lg:bg-[linear-gradient(90deg,#131c1b_0%,#131c1b_40%,rgba(19,28,27,0.7)_52%,rgba(19,28,27,0)_70%)]" aria-hidden="true"></div>
+
+    <div class="container-x flex flex-col justify-end pb-10 pt-[300px] sm:pt-[380px] lg:min-h-[680px] lg:pb-12 lg:pt-24">
+      <div class="max-w-xl lg:my-auto lg:pb-6">
+        <p class="eyebrow !text-white/80">Dental clinic</p>
+        <h1 class="h1 mt-4 !text-white">Your smile,<br /> in good hands.</h1>
+        <p class="mt-6 max-w-lg text-[18.5px] leading-relaxed text-white/85">
+          From routine check-ups to root canals, implants and dentures. Every step explained in plain words, every treatment done gently.
+        </p>
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-y-5 border-t border-white/20 pt-6 text-[15.5px] text-white sm:grid-cols-3 lg:max-w-[38rem]">
+        {openDays && (
+          <div class="pr-4">
+            <dt class="text-white/60">Open {openDays.days}</dt>
+            <dd class="mt-1 font-semibold">{openDays.time.split(', ').map((t) => <span class="block">{t}</span>)}</dd>
+          </div>
+        )}
+        <div class="border-l border-white/20 pl-5">
+          <dt class="text-white/60">Right now</dt>
+          <dd class="mt-1"><OpenStatus class="!text-[15.5px] !font-semibold !text-white" /></dd>
+        </div>
+        <div class="col-span-2 border-t border-white/20 pt-5 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <dt class="text-white/60">WhatsApp</dt>
+          <dd class="mt-1"><a href={whatsappLink()} target="_blank" rel="noopener" class="font-semibold hover:underline">{clinic.whatsappDisplay}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT REQUEST -->
+  <section class="border-y border-line bg-stone py-10 sm:py-12">
+    <div class="container-x">
+      <BookingWidget />
+    </div>
+  </section>
+
+  <!-- WELCOME: photo runs to the left edge of the page on desktop -->
+  <section class="relative">
+    <div class="h-[280px] sm:h-[380px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[47%]">
+      <Photo src={photos.clinicRoom} alt="Clean, modern treatment room" ratio={4 / 3} widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 47vw, 100vw" class="aspect-auto!" />
+    </div>
+    <div class="container-x section lg:flex lg:min-h-[600px] lg:items-center lg:justify-end">
+      <div data-reveal class="lg:w-[45%]">
+        <p class="eyebrow">About the clinic</p>
+        <h2 class="h2 mt-3">A calm place to look after your teeth.</h2>
+        <p class="lead mt-5">
+          A visit to the dentist should feel reassuring. {doctor.name} and team take time to listen, explain each step simply and treat you with care.
+        </p>
+        <ul class="mt-6 border-t border-line">
+          {welcomePoints.map((p) => (
+            <li class="flex items-center justify-between gap-4 border-b border-line py-3 text-[17px] font-medium text-ink">
+              {p}
+              <Icon name="check" class="h-4 w-4 shrink-0 text-primary" />
+            </li>
+          ))}
+        </ul>
+        <a href="/about" class="link-arrow mt-7">More about us <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES: dark photo band, mirrors the hero -->
+  <section class="relative isolate overflow-hidden bg-footer text-white">
+    <div class="absolute inset-x-0 top-0 -z-20 h-[300px] sm:h-[380px] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[44%]">
+      <Photo src={photos.tools} alt="Sterilised dental instruments" ratio={3 / 4} widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 44vw, 100vw" class="aspect-auto! object-[center_35%]" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_180px,#131c1b_300px)] sm:bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_240px,#131c1b_380px)] lg:bg-[linear-gradient(90deg,#131c1b_0%,#131c1b_56%,rgba(19,28,27,0.7)_64%,rgba(19,28,27,0)_84%)]" aria-hidden="true"></div>
+    <div class="container-x pb-14 pt-[250px] sm:pb-16 sm:pt-[330px] lg:py-24">
+      <div data-reveal class="lg:w-[56%]">
+        <p class="eyebrow !text-white/75">Safety &amp; comfort</p>
+        <h2 class="h2 mt-3 !text-white">Clean, careful and never rushed.</h2>
+        <p class="mt-5 max-w-lg text-[18px] leading-relaxed text-white/75">The things you can't always see, done properly for every patient, every time.</p>
+        <div class="mt-10 grid gap-x-10 sm:grid-cols-2">
+          {features.map((f, i) => (
+            <div class="border-t border-white/20 py-6">
+              <p class="font-serif text-[16px] text-white/55 tabular-nums">{pad(i)}</p>
+              <h3 class="h3 mt-2 !text-white">{f.title}</h3>
+              <p class="mt-1.5 text-[16.5px] text-white/70">{f.text}</p>
+            </div>
+          ))}
+        </div>
+        <a href="/about#safety" class="link-arrow mt-4 !text-white !decoration-white/30 hover:!decoration-white">How we keep you safe <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section id="treatments" class="section">
+    <div class="container-x">
+      <SectionHeader kicker="Treatments" title="Complete dental care under one roof." text="Choose a treatment to see what it involves and how many visits it usually takes." />
+      <TreatmentExplorer />
+      <div class="mt-10 border-t border-line pt-6">
+        <a href="/treatments" class="link-arrow">View all treatments <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTOR -->
+  <section class="relative isolate overflow-hidden bg-[#10201e] text-white">
+    <div class="absolute inset-x-0 top-0 -z-20 h-[320px] sm:h-[420px] lg:inset-0 lg:h-auto">
+      <Photo src={photos.consult} alt="Dentist talking a patient through their treatment" ratio={3 / 2} widths={[640, 1000, 1600, 2000]} sizes="100vw" class="aspect-auto! object-[70%_center] lg:object-[right_center]" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(16,32,30,0.05)_0%,rgba(16,32,30,0.6)_200px,#10201e_320px)] sm:bg-[linear-gradient(180deg,rgba(16,32,30,0.05)_0%,rgba(16,32,30,0.6)_280px,#10201e_420px)] lg:bg-[linear-gradient(90deg,#10201e_0%,#10201e_34%,rgba(16,32,30,0.82)_50%,rgba(16,32,30,0.15)_78%,rgba(16,32,30,0)_100%)]" aria-hidden="true"></div>
+    <div class="container-x pb-14 pt-[270px] sm:pb-16 sm:pt-[370px] lg:flex lg:min-h-[640px] lg:items-center lg:py-24">
+      <div data-reveal class="lg:w-[50%]">
+        <p class="eyebrow !text-white/70">Your dentist</p>
+        <h2 class="mt-3 font-serif text-[2.8rem] leading-none !text-white sm:text-[3.6rem]">{doctor.name}</h2>
+        <p class="mt-3 text-[17px] font-semibold text-white">
+          {[doctor.title, doctor.qualifications].filter(Boolean).join(' · ')}
+          <span class="font-normal text-white/60"> · {clinic.name}</span>
+        </p>
+        <p class="mt-6 max-w-lg text-[18px] leading-relaxed text-white/80">
+          Every visit starts with a proper conversation: what is troubling you, what the dentist finds, and your options, all before any treatment begins.
+        </p>
+
+        <dl class="mt-8 grid max-w-lg grid-cols-2 border-y border-white/20 text-[15.5px]">
+          <div class="py-4 pr-4">
+            <dt class="text-white/55">Consultations</dt>
+            <dd class="mt-0.5 font-semibold">{openDays ? `${openDays.days}, by appointment` : 'By appointment'}</dd>
+          </div>
+          {doctor.experienceYears ? (
+            <div class="border-l border-white/20 py-4 pl-5"><dt class="text-white/55">Experience</dt><dd class="mt-0.5 font-semibold">{doctor.experienceYears}+ years</dd></div>
+          ) : (
+            <div class="border-l border-white/20 py-4 pl-5"><dt class="text-white/55">Patients</dt><dd class="mt-0.5 font-semibold">Children to seniors</dd></div>
+          )}
+        </dl>
+
+        <p class="mt-7 text-[14.5px] font-semibold uppercase tracking-[0.12em] text-white/55">Special interests</p>
+        <ul class="mt-3 flex max-w-lg flex-wrap gap-2">
+          {doctor.interests.map((it) => <li class="rounded-full border border-white/25 px-4 py-1.5 text-[15.5px] font-medium text-white">{it}</li>)}
+        </ul>
+
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <a href={whatsappLink(appointmentMessage({ doctor: doctor.name }))} target="_blank" rel="noopener" class="btn btn-light !px-6 !py-3.5">Book with {doctor.name}</a>
+          <a href="/about#doctor" class="link-arrow !text-white !decoration-white/30 hover:!decoration-white">Doctor's profile <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div data-reveal>
+        <p class="eyebrow">Your first visit</p>
+        <h2 class="h2 mt-3">Simple, unhurried, clear.</h2>
+        <p class="lead mt-5 max-w-lg">What to expect, from the moment you message us to the end of your treatment.</p>
+        <ol class="mt-10 border-b border-line">
+          {steps.map((s, i) => (
+            <li class="group grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-6 sm:grid-cols-[6rem_1fr]">
+              <span class="font-serif text-[2.6rem] leading-none text-primary/30 tabular-nums transition-colors group-hover:text-primary sm:text-[3.2rem]">{pad(i)}</span>
+              <div>
+                <h3 class="h3">{s.title}</h3>
+                <p class="mt-1.5 text-[16.5px] text-ink-soft">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn-primary mt-9">Start on WhatsApp</a>
+      </div>
+      <div class="relative hidden overflow-hidden rounded-lg sm:block lg:sticky lg:top-28 lg:self-start">
+        <Photo src={photos.scan} alt="Dentist showing a patient their digital dental scan" ratio={4 / 5} widths={[640, 960, 1300]} sizes="(min-width: 1024px) 45vw, 100vw" class="max-lg:aspect-[16/10]!" />
+        <div class="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(19,28,27,0.85),rgba(19,28,27,0))] p-7 pt-20">
+          <p class="max-w-xs font-serif text-[1.45rem] leading-snug text-white">Your X-rays and options shown on screen, in plain words.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="section border-t border-line bg-stone">
+    <div class="container-x">
+      <SectionHeader kicker="Visit" title="Find the clinic." text="Easy to reach in Jammu. Today's timings, directions and a quick way to reach us." />
+
+      <VisitMap />
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col rounded-lg border border-line bg-white p-7 sm:p-8">
+          <p class="eyebrow">Outstation patients</p>
+          <h3 class="h3 mt-3">Coming from outside Jammu?</h3>
+          <p class="mt-3 text-[16.5px] text-ink-soft">Patients visit us from Kathua, Samba, Udhampur, Rajouri and abroad. Tell us your travel dates and we will plan your visits around your stay.</p>
+          <a href="/contact#outstation" class="link-arrow mt-auto pt-6">Plan your visit <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+        <div class="flex flex-col rounded-lg bg-footer p-7 text-white sm:p-8">
+          <p class="eyebrow !text-white/70">Emergency</p>
+          <h3 class="h3 mt-3 !text-white">In pain right now?</h3>
+          <p class="mt-3 text-[16.5px] text-white/75">Severe pain, swelling or a broken tooth? {clinic.emergencyNote}</p>
+          <div class="mt-auto pt-6">
+            <a href={whatsappLink(emergencyMessage())} target="_blank" rel="noopener" class="btn btn-light">Message us now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2 mt-4">Frequently asked.</h2>
+        <p class="lead mt-5 max-w-sm">Anything else? Ask us on WhatsApp and we will reply during clinic hours.</p>
+        <a href={whatsappLink(queryMessage())} target="_blank" rel="noopener" class="btn btn-primary mt-7">Ask on WhatsApp</a>
+      </div>
+      <div>
+        <FAQ items={faqs} />
+        {clinic.googleReviewsUrl && (
+          <a href={clinic.googleReviewsUrl} target="_blank" rel="noopener" class="link-arrow mt-8">Read our reviews on Google <Icon name="arrow" class="h-4 w-4" /></a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Ready when you are."
+    text="Message us on WhatsApp with what you need. We will reply with the next available time."
+    photo={photos.clinicChair}
+    photoAlt="Dental treatment room at the clinic"
+  />
+</BaseLayout>
+
+<script>
+  // Gentle fade-up as sections come into view. Content stays visible without JS.
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+  }
+</script>

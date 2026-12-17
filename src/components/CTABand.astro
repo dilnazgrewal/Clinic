@@ -1,0 +1,44 @@
+---
+import Photo from './Photo.astro';
+import { whatsappLink, telLink } from '../lib/links';
+interface Props { title?: string; text?: string; message?: string; photo?: string; photoAlt?: string }
+const {
+  title = 'Book your visit',
+  text = 'Send us a message on WhatsApp and we will reply with the next available time.',
+  message,
+  photo,
+  photoAlt = '',
+} = Astro.props;
+---
+{photo ? (
+  <section class="relative isolate overflow-hidden bg-primary text-white">
+    <div class="absolute inset-x-0 top-0 -z-20 h-[240px] sm:h-[300px] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[48%]">
+      <Photo src={photo} alt={photoAlt} ratio={3 / 2} widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 48vw, 100vw" class="aspect-auto! object-center" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(31,77,71,0.1)_0%,rgba(31,77,71,0.6)_150px,#1f4d47_240px)] sm:bg-[linear-gradient(180deg,rgba(31,77,71,0.1)_0%,rgba(31,77,71,0.6)_190px,#1f4d47_300px)] lg:bg-[linear-gradient(270deg,#1f4d47_0%,#1f4d47_52%,rgba(31,77,71,0.75)_62%,rgba(31,77,71,0)_82%)]" aria-hidden="true"></div>
+    <div class="container-x pb-14 pt-[210px] sm:pt-[270px] lg:flex lg:min-h-[420px] lg:items-center lg:justify-end lg:py-20">
+      <div class="lg:w-[46%]">
+        <p class="eyebrow !text-white/75">Appointments</p>
+        <h2 class="h2 mt-3 !text-white">{title}</h2>
+        <p class="mt-4 max-w-md text-[18px] leading-relaxed text-white/80">{text}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={whatsappLink(message)} target="_blank" rel="noopener" class="btn btn-light !px-6 !py-3.5">Book on WhatsApp</a>
+          <a href={telLink} class="btn btn-ghost-light !px-6 !py-3.5">Call the clinic</a>
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="bg-primary text-white">
+    <div class="container-x flex flex-col items-start justify-between gap-8 py-12 sm:py-14 md:flex-row md:items-end">
+      <div class="max-w-xl">
+        <h2 class="h2 !text-white">{title}</h2>
+        <p class="mt-4 text-[18px] text-white/80">{text}</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href={whatsappLink(message)} target="_blank" rel="noopener" class="btn btn-light">Book on WhatsApp</a>
+        <a href={telLink} class="btn btn-ghost-light">Call the clinic</a>
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Photo from '../components/Photo.astro';
+import CTABand from '../components/CTABand.astro';
+import { clinic, doctors, technology, sterilisationSteps } from '../data/clinic';
+import { photos } from '../data/photos';
+import { whatsappLink } from '../lib/links';
+import { appointmentMessage } from '../lib/messages';
+
+const doctor = doctors[0];
+const credentials = [
+  { label: 'Designation', value: doctor.title },
+  doctor.qualifications && { label: 'Qualifications', value: doctor.qualifications },
+  doctor.experienceYears && { label: 'Experience', value: `${doctor.experienceYears}+ years` },
+  doctor.registration && { label: 'Registration no.', value: doctor.registration },
+  { label: 'Special interests', value: doctor.interests.join(', ') },
+  { label: 'Clinic', value: clinic.name },
+].filter(Boolean) as { label: string; value: string }[];
+
+const values = [
+  { title: 'We explain first', text: 'You see the problem and understand your options before any treatment begins.' },
+  { title: 'We save natural teeth', text: 'Fillings, root canals and crowns come first. Removal is always the last option.' },
+  { title: 'We respect your time', text: 'Booked appointments, realistic timings and as few visits as safely possible.' },
+  { title: 'We keep you comfortable', text: 'Effective numbing, a gentle approach, and breaks whenever you need them.' },
+];
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: doctor.name,
+  jobTitle: doctor.title,
+  worksFor: { '@id': new URL('/#clinic', Astro.site).href },
+  knowsAbout: doctor.interests,
+};
+---
+<BaseLayout
+  title="About Us & Our Doctor"
+  description={`Meet ${doctor.name} and the team at ${clinic.name}, Jammu. Our approach, our clinic, and how we keep every instrument sterile.`}
+  schema={[personSchema]}
+>
+  <PageHero
+    crumb="About"
+    kicker="About us"
+    title="Caring for every smile."
+    text="A family dental clinic where every patient, young or old, is treated with patience, honesty and care."
+    image={photos.clinicRoom}
+    imageAlt="Clean, modern treatment room"
+  />
+
+  <!-- DOCTOR: photo runs to the left edge on desktop -->
+  <section id="doctor" class="relative scroll-mt-24">
+    <div class="h-[320px] sm:h-[420px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[44%]">
+      <Photo src={photos.consult} alt="Dentist talking a patient through their treatment" ratio={4 / 5} widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 44vw, 100vw" class="aspect-auto! object-[78%_center]" />
+    </div>
+    <div class="container-x section lg:flex lg:min-h-[700px] lg:items-center lg:justify-end">
+      <div class="lg:w-[50%]">
+        <p class="eyebrow">Your dentist</p>
+        <h2 class="mt-3 font-serif text-[2.8rem] leading-none sm:text-[3.6rem]">{doctor.name}</h2>
+        <p class="mt-3 text-[17px] font-semibold text-ink">{[doctor.title, doctor.qualifications].filter(Boolean).join(' · ')}<span class="font-normal text-muted"> · {clinic.name}</span></p>
+        <div class="lead mt-6 space-y-4">
+          <p>Every visit starts with a proper conversation: what is troubling you, what the dentist finds, and your options, all before any treatment begins.</p>
+          <p>Patients come to the clinic for everything from a first check-up to root canals, implants, dentures and smile corrections, and leave knowing exactly what was done and why.</p>
+        </div>
+
+        <dl class="mt-8 border-t border-line">
+          {credentials.map((c) => (
+            <div class="grid gap-1 border-b border-line py-4 text-[16.5px] sm:grid-cols-[11rem_1fr] sm:gap-4">
+              <dt class="text-muted">{c.label}</dt>
+              <dd class="font-semibold text-ink">{c.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {doctor.education.length > 0 && (
+          <>
+            <h3 class="h3 mt-10">Education</h3>
+            <ul class="mt-4 space-y-2">
+              {doctor.education.map((e) => <li class="text-[16.5px] text-ink-soft"><span class="text-ink">{e.degree}</span>, {e.institute}{e.year && ` (${e.year})`}</li>)}
+            </ul>
+          </>
+        )}
+
+        <a href={whatsappLink(appointmentMessage({ doctor: doctor.name }))} target="_blank" rel="noopener" class="btn btn-primary mt-9">Book with {doctor.name}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH: dark photo band -->
+  <section class="relative isolate overflow-hidden bg-footer text-white">
+    <div class="absolute inset-x-0 top-0 -z-20 h-[280px] sm:h-[360px] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[42%]">
+      <Photo src={photos.scan} alt="Dentist showing a digital dental scan" ratio={3 / 4} widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 42vw, 100vw" class="aspect-auto!" />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_170px,#131c1b_280px)] sm:bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_230px,#131c1b_360px)] lg:bg-[linear-gradient(90deg,#131c1b_0%,#131c1b_58%,rgba(19,28,27,0.7)_66%,rgba(19,28,27,0)_86%)]" aria-hidden="true"></div>
+    <div class="container-x pb-14 pt-[240px] sm:pb-16 sm:pt-[320px] lg:py-24">
+      <div class="lg:w-[56%]">
+        <p class="eyebrow !text-white/70">Our approach</p>
+        <h2 class="h2 mt-3 !text-white">What you can expect from us.</h2>
+        <div class="mt-10 grid gap-x-10 sm:grid-cols-2">
+          {values.map((v, i) => (
+            <div class="border-t border-white/20 py-6">
+              <p class="font-serif text-[16px] text-white/55 tabular-nums">{pad(i)}</p>
+              <h3 class="h3 mt-2 !text-white">{v.title}</h3>
+              <p class="mt-1.5 text-[16.5px] text-white/70">{v.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINIC GALLERY -->
+  <section class="section bg-stone">
+    <div class="container-x">
+      <SectionHeader kicker="The clinic" title="Clean, calm and well equipped." text="A comfortable space designed around hygiene and unhurried care." />
+      <div class="grid gap-4 md:grid-cols-[1.5fr_1fr] md:grid-rows-2">
+        <div class="overflow-hidden rounded-lg md:row-span-2">
+          <Photo src={photos.clinicChair} alt="Treatment chair and equipment" ratio={4 / 3} widths={[640, 1000, 1400]} sizes="(min-width: 768px) 60vw, 100vw" class="md:aspect-auto!" />
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <Photo src={photos.clinicRoom} alt="Clean treatment room" ratio={16 / 10} widths={[480, 800]} sizes="(min-width: 768px) 40vw, 100vw" />
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <Photo src={photos.hero} alt="Dentist explaining a scan to a patient" ratio={16 / 10} widths={[480, 800]} sizes="(min-width: 768px) 40vw, 100vw" class="object-[60%_center]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety" class="section scroll-mt-24">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div>
+        <p class="eyebrow">Hygiene &amp; safety</p>
+        <h2 class="h2 mt-3">Your safety comes first.</h2>
+        <p class="lead mt-5 max-w-lg">Every instrument is cleaned and sterilised for every patient, every time.</p>
+        <ol class="mt-10 border-b border-line">
+          {sterilisationSteps.map((s, i) => (
+            <li class="group grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-6 sm:grid-cols-[6rem_1fr]">
+              <span class="font-serif text-[2.6rem] leading-none text-primary/30 tabular-nums transition-colors group-hover:text-primary sm:text-[3.2rem]">{pad(i)}</span>
+              <div>
+                <h3 class="h3">{s.title}</h3>
+                <p class="mt-1.5 text-[16.5px] text-ink-soft">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 border-l-2 border-primary pl-5 text-[16.5px] text-ink-soft">
+          <span class="font-semibold text-ink">X-ray safety.</span> We use low-dose digital X-rays with a lead apron and thyroid collar. If you are pregnant or think you might be, please tell us before any X-ray.
+        </p>
+      </div>
+      <div class="relative hidden overflow-hidden rounded-lg sm:block lg:sticky lg:top-28 lg:self-start">
+        <Photo src={photos.tools} alt="Sterilised dental instruments" ratio={4 / 5} widths={[640, 960, 1300]} sizes="(min-width: 1024px) 45vw, 100vw" class="max-lg:aspect-[16/10]!" />
+        <div class="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(19,28,27,0.85),rgba(19,28,27,0))] p-7 pt-20">
+          <p class="max-w-xs font-serif text-[1.45rem] leading-snug text-white">Sealed pouches, opened at your chair.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT -->
+  <section class="section border-t border-line bg-stone">
+    <div class="container-x">
+      <SectionHeader kicker="Equipment" title="In the clinic." text="Modern equipment that makes treatment quicker, safer and more comfortable." />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {technology.map((t, i) => (
+          <div class="rounded-lg border border-line bg-white p-7">
+            <p class="font-serif text-[1.6rem] leading-none text-primary/35 tabular-nums">{pad(i)}</p>
+            <h3 class="h3 mt-4">{t.title}</h3>
+            <p class="mt-1.5 text-[16.5px] text-ink-soft">{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Ready when you are."
+    text="Message us on WhatsApp with what you need. We will reply with the next available time."
+    photo={photos.smile}
+    photoAlt="Smiling patient"
+  />
+</BaseLayout>

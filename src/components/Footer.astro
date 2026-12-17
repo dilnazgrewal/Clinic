@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { clinic } from '../data/clinic';
+import { treatments } from '../data/treatments';
+import { telLink, whatsappLink, fullAddress, directionsLink, hoursSummary } from '../lib/links';
+
+const year = new Date().getFullYear();
+const heading = 'mb-5 text-[13px] font-medium uppercase tracking-[0.16em] text-white/45';
+const link = 'transition-colors hover:text-white';
+---
+<footer class="bg-footer text-[16px] text-white/70">
+  <div class="container-x grid gap-10 py-12 sm:py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+    <div class="space-y-6">
+      <Logo light />
+      <p class="max-w-xs leading-relaxed">Family dentistry in Jammu. Clear explanations, gentle treatment and strict hygiene.</p>
+      <div class="flex flex-wrap gap-2.5">
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn-light !px-4 !py-2.5 !text-[15px]">Book on WhatsApp</a>
+        <a href={telLink} class="btn btn-ghost-light !px-4 !py-2.5 !text-[15px]">Call</a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class={heading}>Treatments</h2>
+      <ul class="space-y-2.5">
+        {treatments.map((t) => (
+          <li><a href={`/treatments#${t.slug}`} class={link}>{t.short}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class={heading}>Clinic</h2>
+      <ul class="space-y-2.5">
+        <li><a href="/about" class={link}>About us</a></li>
+        <li><a href="/about#doctor" class={link}>Our doctor</a></li>
+        <li><a href="/about#safety" class={link}>Hygiene &amp; safety</a></li>
+        <li><a href="/contact" class={link}>Contact &amp; directions</a></li>
+        <li><a href="/contact#outstation" class={link}>Outstation patients</a></li>
+        {clinic.googleReviewsUrl && (
+          <li><a href={clinic.googleReviewsUrl} target="_blank" rel="noopener" class={link}>Google reviews</a></li>
+        )}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class={heading}>Visit</h2>
+      <dl class="space-y-4">
+        <div>
+          <dt class="sr-only">Address</dt>
+          <dd><a href={directionsLink()} target="_blank" rel="noopener" class={link}>{fullAddress()}{clinic.address.landmark && <><br />{clinic.address.landmark}</>}</a></dd>
+        </div>
+        <div>
+          <dt class="sr-only">Hours</dt>
+          <dd><ul>{hoursSummary().map((r) => <li><span class="font-semibold text-white">{r.days}</span> &nbsp;{r.time}</li>)}</ul></dd>
+        </div>
+        <div>
+          <dt class="sr-only">WhatsApp</dt>
+          <dd><a href={whatsappLink()} target="_blank" rel="noopener" class={link}>WhatsApp {clinic.whatsappDisplay}</a></dd>
+        </div>
+        <div>
+          <dt class="sr-only">Payments</dt>
+          <dd>{clinic.payments.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-1 py-6 text-[14px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {clinic.name}, Jammu</p>
+      <p>Information on this site is general and does not replace a dental consultation.</p>
+    </div>
+  </div>
+</footer>

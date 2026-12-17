@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * Theme: quiet and clinical.
+ * Warm paper background, near-black ink, one deep spruce accent,
+ * hairline dividers instead of boxes and colour.
+ */
+@theme {
+  --font-sans: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --color-primary: #1f4d47;        /* deep spruce */
+  --color-primary-dark: #163a35;
+  --color-primary-soft: #e7eeec;
+  --color-primary-50: #f1f5f4;
+  --color-ink: #161d1c;            /* headings and body text */
+  --color-ink-soft: #3d4745;
+  --color-muted: #687170;
+  --color-paper: #fbfaf7;          /* page background */
+  --color-stone: #f3f1ec;          /* alternate section */
+  --color-line: #e4e1da;           /* hairlines */
+  --color-footer: #131c1b;
+  --color-danger: #9b3b2e;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 17px; line-height: 1.65; }
+  h1, h2, h3, h4 { @apply font-serif text-ink; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  h3 { line-height: 1.3; }
+  ::selection { background: var(--color-primary-soft); }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-14 sm:py-16 lg:py-20; }
+  .eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.14em] text-primary; }
+  .h1 { @apply font-serif text-[2.5rem] leading-[1.06] sm:text-[3.2rem] lg:text-[3.7rem]; }
+  .h2 { @apply font-serif text-[2rem] leading-[1.1] sm:text-[2.6rem]; }
+  .h3 { @apply font-serif text-[1.45rem] font-medium leading-snug; }
+  .lead { @apply text-[18.5px] leading-relaxed text-ink-soft; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-[16px] font-semibold transition-colors duration-200 select-none whitespace-nowrap; }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-dark; }
+  .btn-outline { @apply border border-ink/15 bg-transparent text-ink hover:border-ink/50; }
+  .btn-light { @apply bg-white text-ink hover:bg-white/90; }
+  .btn-ghost-light { @apply border border-white/30 text-white hover:border-white/70; }
+
+  .link-arrow { @apply inline-flex items-center gap-2 text-[16px] font-semibold text-ink underline decoration-ink/20 underline-offset-[6px] transition-colors hover:decoration-ink; }
+  .num { @apply font-serif text-[16px] font-medium text-primary tabular-nums; }
+}
+
+/* Treatment tabs: with JS only the active panel shows; without JS all panels show. */
+.js [data-explorer] [data-panel]:not(.is-active) { display: none; }
+
+/* Horizontal rows scroll without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Scroll reveal (home page). The class is added by JS, so nothing hides without it. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Active item in the Treatments jump bar. */
+[data-jump].is-current { color: var(--color-ink); border-color: var(--color-ink); }

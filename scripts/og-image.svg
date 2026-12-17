@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fbfaf7"/>
+  <rect x="0" y="0" width="16" height="630" fill="#1f4d47"/>
+  <text x="96" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="5" fill="#7b8381">DENTAL CLINIC · JAMMU</text>
+  <text x="96" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#161d1c">Dr. Gagan Dental Care</text>
+  <text x="96" y="380" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#4a5452">Careful dentistry for the whole family.</text>
+  <line x1="96" y1="470" x2="1104" y2="470" stroke="#e4e1da" stroke-width="2"/>
+  <text x="96" y="530" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#1f4d47">Book on WhatsApp  →</text>
+</svg>

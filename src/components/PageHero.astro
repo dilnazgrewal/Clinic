@@ -1,0 +1,37 @@
+---
+/** Inner-page header in the same style as the home hero: dark panel, photo fading in from the right. */
+import Photo from './Photo.astro';
+interface Props { kicker: string; title: string; text?: string; image: string; imageAlt: string; crumb: string; imageClass?: string }
+const { kicker, title, text, image, imageAlt, crumb, imageClass = 'object-center' } = Astro.props;
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: crumb, item: new URL(Astro.url.pathname, Astro.site).href },
+  ],
+};
+---
+<section class="relative isolate overflow-hidden bg-footer text-white">
+  <div class="absolute inset-x-0 top-0 -z-20 h-[240px] sm:h-[300px] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[55%]">
+    <Photo src={image} alt={imageAlt} ratio={3 / 2} eager widths={[640, 1000, 1400, 1800]} sizes="(min-width: 1024px) 55vw, 100vw" class={`aspect-auto! ${imageClass}`} />
+  </div>
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_140px,#131c1b_240px)] sm:bg-[linear-gradient(180deg,rgba(19,28,27,0.1)_0%,rgba(19,28,27,0.6)_190px,#131c1b_300px)] lg:bg-[linear-gradient(90deg,#131c1b_0%,#131c1b_45%,rgba(19,28,27,0.7)_56%,rgba(19,28,27,0)_76%)]" aria-hidden="true"></div>
+
+  <div class="container-x pb-12 pt-[200px] sm:pb-14 sm:pt-[260px] lg:flex lg:min-h-[460px] lg:items-center lg:py-20">
+    <div class="max-w-xl">
+      <nav aria-label="Breadcrumb" class="mb-6">
+        <ol class="flex items-center gap-2 text-[14.5px] text-white/60">
+          <li><a href="/" class="hover:text-white">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-white" aria-current="page">{crumb}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow !text-white/75">{kicker}</p>
+      <h1 class="h1 mt-3 !text-white">{title}</h1>
+      {text && <p class="mt-5 max-w-lg text-[18.5px] leading-relaxed text-white/80">{text}</p>}
+      <slot />
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</section>

@@ -1,0 +1,56 @@
+---
+/**
+ * "Open now / Closed" note, worked out in the visitor's browser using India
+ * time and the hours in clinic.ts.
+ */
+import { clinic } from '../data/clinic';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const hours = JSON.stringify(clinic.hours.map((d) => d.slots));
+---
+<span class:list={['open-status inline-flex items-start gap-2.5 text-[16px] font-medium text-ink', cls]} data-hours={hours}>
+  <span class="dot mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-muted"></span>
+  <span class="label">See clinic timings</span>
+</span>
+
+<script>
+  function fmt(t: string) {
+    const [h, m] = t.split(':').map(Number);
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    return `${hh}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 ? 'PM' : 'AM'}`;
+  }
+  const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  function update(el: HTMLElement) {
+    const week: [string, string][][] = JSON.parse(el.dataset.hours || '[]');
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+    }).formatToParts(new Date());
+    const wd = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
+    const hh = parts.find((p) => p.type === 'hour')?.value ?? '00';
+    const mm = parts.find((p) => p.type === 'minute')?.value ?? '00';
+    const now = `${hh === '24' ? '00' : hh}:${mm}`;
+    const today = dayNames.indexOf(wd);
+    const dot = el.querySelector<HTMLElement>('.dot');
+    const label = el.querySelector<HTMLElement>('.label');
+    if (!dot || !label || today < 0) return;
+
+    const open = (week[today] || []).find(([a, b]) => now >= a && now < b);
+    if (open) {
+      dot.style.background = '#2f7d5b';
+      label.textContent = `Open now, until ${fmt(open[1])}`;
+      return;
+    }
+    for (let i = 0; i < 8; i++) {
+      const d = (today + i) % 7;
+      const slot = (week[d] || []).find(([a]) => i > 0 || a > now);
+      if (slot) {
+        const when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : dayNames[d];
+        dot.style.background = '#b0834a';
+        label.textContent = `Closed now, opens ${when} at ${fmt(slot[0])}`;
+        return;
+      }
+    }
+  }
+  document.querySelectorAll<HTMLElement>('.open-status').forEach(update);
+</script>

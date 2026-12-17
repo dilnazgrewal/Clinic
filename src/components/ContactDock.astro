@@ -1,0 +1,29 @@
+---
+/**
+ * Always-visible booking actions.
+ * - Phones: a bottom bar with Call + WhatsApp.
+ * - Larger screens: a small round WhatsApp button.
+ */
+import Icon from './Icon.astro';
+import { whatsappLink, telLink } from '../lib/links';
+interface Props { message?: string }
+const { message } = Astro.props;
+const wa = whatsappLink(message);
+---
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-2.5 backdrop-blur-md md:hidden"
+     style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));">
+  <div class="grid grid-cols-2 gap-2.5">
+    <a href={telLink} class="btn btn-outline !py-2.5">Call</a>
+    <a href={wa} target="_blank" rel="noopener" class="btn btn-primary !py-2.5">WhatsApp</a>
+  </div>
+</div>
+
+<a
+  href={wa}
+  target="_blank"
+  rel="noopener"
+  class="fixed bottom-7 right-7 z-40 hidden h-13 w-13 place-items-center rounded-full bg-primary text-white shadow-[0_8px_24px_-8px_rgb(22_29_28/0.45)] transition-colors hover:bg-primary-dark md:grid"
+  aria-label="Chat with us on WhatsApp"
+>
+  <Icon name="whatsapp" class="h-6 w-6" />
+</a>

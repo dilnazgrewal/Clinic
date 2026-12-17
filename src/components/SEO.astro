@@ -1,0 +1,67 @@
+---
+import { clinic, doctors } from '../data/clinic';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page (e.g. FAQPage, MedicalProcedure). */
+  schema?: object[];
+}
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title.includes(clinic.name) ? title : `${title} | ${clinic.name}`;
+
+const days: Record<string, string> = {
+  Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday',
+};
+const openingHours = clinic.hours.flatMap((d) =>
+  d.slots.map(([opens, closes]) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${days[d.short]}`,
+    opens,
+    closes,
+  })),
+);
+
+const dentist: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': new URL('/#clinic', Astro.site).href,
+  name: clinic.name,
+  url: Astro.site?.href,
+  telephone: clinic.phoneTel,
+  ...(clinic.email ? { email: clinic.email } : {}),
+  image: new URL('/og-image.png', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    ...(clinic.address.line1 ? { streetAddress: [clinic.address.line1, clinic.address.area].filter(Boolean).join(', ') } : {}),
+    addressLocality: clinic.address.city,
+    addressRegion: clinic.address.state,
+    ...(clinic.address.pincode ? { postalCode: clinic.address.pincode } : {}),
+    addressCountry: clinic.address.country,
+  },
+  openingHoursSpecification: openingHours,
+  paymentAccepted: clinic.payments.join(', '),
+  employee: doctors.map((d) => ({ '@type': 'Person', name: d.name, jobTitle: d.title })),
+};
+if (clinic.geo) dentist.geo = { '@type': 'GeoCoordinates', latitude: clinic.geo.lat, longitude: clinic.geo.lng };
+if (clinic.googleMapsUrl) dentist.hasMap = clinic.googleMapsUrl;
+const sameAs = [clinic.googleMapsUrl, clinic.social.instagram, clinic.social.facebook, clinic.social.youtube].filter(Boolean);
+if (sameAs.length) dentist.sameAs = sameAs;
+
+const allSchema = [dentist, ...schema];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={clinic.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+<meta property="og:locale" content="en_IN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="geo.region" content="IN-JK" />
+<meta name="geo.placename" content="Jammu" />
+{allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

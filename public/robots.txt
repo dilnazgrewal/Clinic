@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drgagandentalcare.in/sitemap-index.xml

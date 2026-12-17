@@ -1,0 +1,267 @@
+<title>Dr. Gagan Dental Care Website Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: single reading column, a summary panel up top, then numbered research sections in reading order */
+  :root {
+    --bg: #f6f9f9;
+    --surface: #ffffff;
+    --ink: #13292d;
+    --muted: #55696d;
+    --line: #dbe5e6;
+    --teal: #0f766e;
+    --teal-soft: #e3f2f0;
+    --warm: #e2774a;
+    --warn-bg: #fff4e8;
+    --warn-ink: #8a4410;
+    --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1a1c; --surface: #152427; --ink: #e5eeee; --muted: #9db0b2; --line: #26393c;
+      --teal: #4fc2b5; --teal-soft: #173634; --warm: #f0956c; --warn-bg: #33241a; --warn-ink: #f5c194;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1a1c; --surface: #152427; --ink: #e5eeee; --muted: #9db0b2; --line: #26393c;
+    --teal: #4fc2b5; --teal-soft: #173634; --warm: #f0956c; --warn-bg: #33241a; --warn-ink: #f5c194;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 48px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: 1.45rem; font-weight: 800; display: flex; gap: 12px; align-items: baseline; }
+  h2 .n { font-size: 0.85rem; color: var(--teal); font-weight: 700; letter-spacing: 0.06em; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0; max-width: 66ch; }
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+  header { display: grid; gap: 14px; }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  section { display: grid; gap: 18px; }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  li { max-width: 66ch; }
+  .summary { background: var(--teal-soft); border-radius: 14px; padding: 24px; display: grid; gap: 14px; }
+  .summary ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .panel.good h3 { color: var(--teal); }
+  .panel.bad h3 { color: var(--warm); }
+  .note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; }
+  .note strong { font-family: var(--font-display); }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .tag { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; background: var(--teal-soft); color: var(--teal); font-weight: 600; white-space: nowrap; }
+  .tag.none { background: var(--warn-bg); color: var(--warn-ink); }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; counter-reset: step; }
+  .flow div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 0.92rem; display: grid; gap: 4px; }
+  .flow div::before { counter-increment: step; content: "Step " counter(step); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+  .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .sitemap .panel p { font-size: 0.92rem; color: var(--muted); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sw { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+  .sw i { display: block; width: 84px; height: 56px; border-radius: 10px; border: 1px solid var(--line); }
+  .check { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; }
+  .check li { padding-left: 26px; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border: 2px solid var(--teal); border-radius: 4px; }
+  .sources { font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--teal); word-break: break-word; }
+  a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Website research brief · 22 November 2026</span>
+    <h1>Dr. Gagan Dental Care, Jammu</h1>
+    <p class="meta">What good dental websites do, what clinics in Jammu do online, and how this clinic's new site can stand out. Decisions already made by the team are included.</p>
+  </header>
+
+  <div class="summary">
+    <h3>Key points</h3>
+    <ol>
+      <li><strong>The clinic has almost no presence online.</strong> We found no website and no Practo, Justdial or Lybrate listing under this name.</li>
+      <li><strong>Competitors in Jammu are weak online.</strong> None of the clinics we found seems to have a proper website of its own; they rely on directory listings. A fast site built for phones can rank for searches like "dentist in Jammu" with little competition.</li>
+      <li><strong>Patients book on WhatsApp.</strong> WhatsApp and Call buttons will be on every page, and treatment pages will start the WhatsApp message for the patient.</li>
+      <li><strong>Dental advertising rules apply.</strong> The site will be informative. It will make no "best dentist" claims and show no testimonials or before/after photos, only the Google rating with a link to the reviews.</li>
+      <li><strong>No prices on the site.</strong> Patients who want a cost can ask on WhatsApp using an estimate button.</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Where the clinic stands online</h2>
+    <p>A web search for "Dr. Gagan Dental Care Jammu" found no website, and no listing on Practo, Justdial, Lybrate or DocIndia. The line "Dentist in Jammu, JK" matches the format of a Google Business Profile, so a Google Maps listing probably exists. It is the most important thing to link the website to.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Dental clinics in Jammu online</h2>
+    <p>These are clinics that came up when we searched for dentists in Jammu. Details come from directory listings, so treat them as a rough picture.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Clinic</th><th>Area</th><th>What they highlight</th><th>Own website</th></tr></thead>
+        <tbody>
+          <tr><td>Trusted Care Dental Clinic</td><td>Sainik Colony</td><td>5.0 from 15 Google reviews, digital scanning, laser, ₹200 checkup</td><td><span class="tag none">Google listing only</span></td></tr>
+          <tr><td>Elite Smile Dental Clinic</td><td>Gandhi Nagar</td><td>Single-visit RCT, implants, open since 2015</td><td><span class="tag none">Directories only</span></td></tr>
+          <tr><td>Pearls Dental Clinic</td><td>Gandhi Nagar</td><td>Implants, whitening, veneers, calls itself "best"</td><td><span class="tag none">Directories only</span></td></tr>
+          <tr><td>Esthetic Edge Dental</td><td>Gandhi Nagar</td><td>Endodontist (MDS) for root canals</td><td><span class="tag none">Directories only</span></td></tr>
+          <tr><td>Shree Sain Dental &amp; Implant Centre</td><td>Vikas Nagar</td><td>Implants, oral surgery, ₹200 consultation</td><td><span class="tag none">Directories only</span></td></tr>
+          <tr><td>Smilemax, GO Dental, Roopav</td><td>Rehari, Trikuta Nagar</td><td>RCT, implants, ratings of 4.3–4.4 on Lybrate</td><td><span class="tag none">Directories only</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>What this means:</strong> a consultation in Jammu typically costs about ₹200, and clinics compete on implants, root canals and modern equipment. No local clinic we found offers a modern website, so having one sets this clinic apart on its own.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>What the best dental websites do</h2>
+    <p>Based on Indian chains (Clove Dental, Sabka Dentist) and dental sites often cited as good examples in 2026 (Tend, Dentologie, Seattle Dental Co.).</p>
+    <ul>
+      <li><strong>Real photos</strong> of the doctor, team and clinic. Stock photos of perfect teeth make patients trust a site less.</li>
+      <li><strong>A clear next step on every screen:</strong> booking, calling or WhatsApp, always within reach of the thumb.</li>
+      <li><strong>Quick answers.</strong> Patients leave when they have to call just to learn the basics. Clear timings, location and treatment information solve most of that.</li>
+      <li><strong>One page per treatment</strong> explaining what it is, the signs you need it, the steps, the number of visits, aftercare and FAQs. These pages also bring in Google searches.</li>
+      <li><strong>Trust signals:</strong> degrees, registration number, years of practice, equipment, sterilisation and the Google rating.</li>
+      <li><strong>Calm design:</strong> 5–6 menu items, soft colours, generous spacing, and fast loading over mobile data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Reference site: The Tooth Place, Ludhiana</h2>
+    <p>Reviewed for useful ideas, not to copy its look or wording.</p>
+    <div class="grid2">
+      <div class="panel good">
+        <h3>Ideas to use, in our own design</h3>
+        <ul>
+          <li>A separate profile page for each doctor</li>
+          <li>A Technology &amp; Safety section: digital X-ray, lead aprons, lab, sterilisation</li>
+          <li>Opening hours that are easy to see</li>
+          <li>Treatments grouped by the patient's problem ("Missing teeth") as well as by procedure</li>
+          <li>A page for outstation patients (for us: Kathua, Samba, Udhampur, Rajouri, NRIs, Vaishno Devi visitors)</li>
+          <li>Accepted payment methods in the footer</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3>Weaknesses to avoid</h3>
+        <ul>
+          <li>Facts that contradict each other (years in practice differ across pages)</li>
+          <li>Typos and leftover placeholder text</li>
+          <li>Broken or mis-routed menu links</li>
+          <li>"Best dentist in…" repeated for search ranking</li>
+          <li>Thin treatment pages with no explanation</li>
+          <li>Slow homepage slideshow, no WhatsApp, no map, no emergency details</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Rules for dentists</h2>
+    <div class="note">
+      <strong>The site must inform, not advertise.</strong>
+      <p>The Revised Dentists (Code of Ethics) Regulations 2014 apply to dentists in India. The National Dental Commission has also issued an advisory warning dentists against promotion that uses patient testimonials and before/after photographs. To stay safe, the site will:</p>
+      <ul>
+        <li>avoid words like "best", "No. 1" or "guaranteed"</li>
+        <li>show the overall Google rating with a link to read reviews on Google, but no testimonial quotes</li>
+        <li>have no before/after gallery</li>
+        <li>show the doctor's registration number and qualifications</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>How the site will stand out</h2>
+    <div class="grid2">
+      <div class="panel"><h3>The only modern clinic site in the area</h3><p>Loads quickly over 4G and is designed for phones first, where most patients search.</p></div>
+      <div class="panel"><h3>Booking in about 10 seconds</h3><p>A floating WhatsApp button and a Call bar on mobile. Treatment pages fill in the WhatsApp message for the patient.</p></div>
+      <div class="panel"><h3>The doctor at the centre</h3><p>A real photo, qualifications and a short introduction. Patients choose a doctor they feel they know.</p></div>
+      <div class="panel"><h3>Pages that ease worries</h3><p>"What to expect" sections on pain, visits and recovery, with an estimate button on WhatsApp instead of a price list.</p></div>
+      <div class="panel"><h3>Safety shown openly</h3><p>Sterilisation steps, X-ray safety and equipment, explained simply.</p></div>
+      <div class="panel"><h3>Practical local details</h3><p>Landmarks, parking, timings, emergency contact and help for outstation patients.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>How a patient books</h2>
+    <div class="flow">
+      <div>Searches "root canal Jammu" on Google or Maps</div>
+      <div>Lands on the Root Canal page and reads what to expect</div>
+      <div>Taps "Book on WhatsApp"; the message is already written</div>
+      <div>The clinic replies with a time slot or a cost estimate</div>
+      <div>Uses Directions to reach the clinic</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Pages on the site</h2>
+    <div class="sitemap">
+      <div class="panel"><h3>Home</h3><p>Doctor photo, WhatsApp and Call buttons, key facts, treatment cards, why patients choose the clinic, map, FAQ</p></div>
+      <div class="panel"><h3>About the clinic</h3><p>Story, team, clinic photos</p></div>
+      <div class="panel"><h3>Doctor profile</h3><p>Qualifications, registration number, experience, areas of interest</p></div>
+      <div class="panel"><h3>Treatments</h3><p>Checkup &amp; cleaning, root canal, implants, braces &amp; aligners, crowns &amp; bridges, extraction &amp; wisdom tooth, whitening, kids' dentistry, dentures</p></div>
+      <div class="panel"><h3>Technology &amp; Safety</h3><p>Equipment, X-ray safety, sterilisation process</p></div>
+      <div class="panel"><h3>Contact &amp; outstation patients</h3><p>Map, directions, landmarks, hours, payment methods, planning several visits</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span>Design and technology</h2>
+    <p>Calm, clinical colours with a warm accent for buttons, a modern sans-serif typeface, rounded shapes and plenty of white space. Professional, not flashy. These colours are a starting point and can follow the clinic's logo if it has one.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0f766e"></i>Teal · main</div>
+      <div class="sw"><i style="background:#e3f2f0"></i>Mint · backgrounds</div>
+      <div class="sw"><i style="background:#e2774a"></i>Coral · buttons</div>
+      <div class="sw"><i style="background:#13292d"></i>Ink · text</div>
+      <div class="sw"><i style="background:#ffffff"></i>White</div>
+    </div>
+    <ul>
+      <li><strong>Built with:</strong> Astro and Tailwind CSS, as a fast static site with no server to maintain.</li>
+      <li><strong>Hosting:</strong> free on Netlify or Vercel. A domain such as drgagandentalcare.in costs about ₹800 a year.</li>
+      <li><strong>Search:</strong> the clinic marked up as a "Dentist" for Google, with name, address and phone matching the Google Maps listing exactly. Plus a sitemap and Search Console.</li>
+      <li><strong>Easy to update:</strong> all clinic details in one file, so changing a phone number or timings is a single edit.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>What we need from the clinic</h2>
+    <ul class="check">
+      <li>Exact address, landmark and Google Maps link</li>
+      <li>Phone, WhatsApp number and email</li>
+      <li>Timings, Sunday and emergency availability</li>
+      <li>Doctor's full name, degrees, college and registration number</li>
+      <li>Years of practice and a short bio</li>
+      <li>Other doctors and staff</li>
+      <li>Treatments offered</li>
+      <li>Photos of the doctor, the clinic inside and out, and equipment</li>
+      <li>Logo and any colour preferences</li>
+      <li>Equipment: X-ray/RVG, OPG, laser, scanner, sterilisation</li>
+      <li>Google rating, number of reviews and the review link</li>
+      <li>Payment methods and parking</li>
+      <li>Preferred domain name</li>
+    </ul>
+  </section>
+
+  <section class="sources">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://threebestrated.in/dental-clinics-in-jammu-jk">ThreeBestRated: Dental clinics in Jammu</a></li>
+      <li><a href="https://business.google.com/v/trusted-care-dental-clinic-tcdc/04309441799822610676/336e/_">Trusted Care Dental Clinic, Google Business listing</a></li>
+      <li><a href="https://www.docindia.org/doctors/jammu/dr-sumit-sharma-dentist-1-2">DocIndia: Jammu dentist listings</a></li>
+      <li><a href="https://www.lybrate.com/jammu/clinics/dental-clinics/shastri-nagar-jammu">Lybrate: Jammu dental clinics</a></li>
+      <li><a href="https://www.thetoothplace.co.in/">The Tooth Place, Ludhiana (reference site)</a></li>
+      <li><a href="https://ueni.com/blog/dental-websites/">UENI: Best dental website examples 2026</a></li>
+      <li><a href="https://azurodigital.com/dental-website-examples/">Azuro Digital: Best dental website designs 2026</a></li>
+      <li><a href="https://delmain.co/blog/dental-website-ideas-that-convert/">Delmain: Dental website ideas for 2026</a></li>
+      <li><a href="https://colorwhistle.com/dental-clinic-website-statistics/">ColorWhistle: Dental website statistics 2026</a></li>
+      <li><a href="https://codingclave.com/guides/dentist-website-design-india-2026">CodingClave: Dentist website design in India 2026</a></li>
+      <li><a href="https://medicaldialogues.in/news/health/doctors/national-dental-commission-warns-dentists-against-unethical-social-media-advertising-181335">Medical Dialogues: NDC advisory on dentist advertising</a></li>
+      <li><a href="https://www.idakochi.org/downloads/Revised_code_of_ethics_2014DCI.pdf">Revised Dentists (Code of Ethics) Regulations 2014</a></li>
+      <li><a href="https://redefineweb.com/blog/schema-for-dental-websites/">Redefine Web: Schema for dental websites</a></li>
+    </ul>
+  </section>
+</div>

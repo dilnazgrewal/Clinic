@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import CTABand from '../../components/CTABand.astro';
+import { treatments } from '../../data/treatments';
+import { treatmentPhotos, photos } from '../../data/photos';
+import { clinic } from '../../data/clinic';
+import { bookFor, estimateFor } from '../../lib/links';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Dental treatments at ${clinic.name}`,
+    itemListElement: treatments.map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(`/treatments#${t.slug}`, Astro.site).href,
+      item: { '@type': 'MedicalProcedure', name: t.name, description: t.summary, howPerformed: t.steps.map((s) => s.text).join(' ') },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: treatments.flatMap((t) => t.faqs).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="Dental Treatments in Jammu"
+  description="Root canal, implants, braces and aligners, crowns and bridges, wisdom tooth removal, whitening, children's dentistry, dentures and check-ups at Dr. Gagan Dental Care, Jammu."
+  schema={schema}
+>
+  <PageHero
+    crumb="Treatments"
+    kicker="Treatments"
+    title="Dental treatments we offer."
+    text="Every treatment is explained before we begin. Here is what each one involves, how many visits it takes and what to expect."
+    image={photos.xray}
+    imageAlt="Dentist examining dental X-rays"
+    imageClass="object-[70%_center]"
+  />
+
+  <!-- jump bar -->
+  <nav aria-label="Jump to treatment" class="sticky top-[72px] z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+    <ul class="no-scrollbar container-x flex gap-7 overflow-x-auto">
+      {treatments.map((t) => (
+        <li class="shrink-0">
+          <a href={`#${t.slug}`} data-jump={t.slug} class="block border-b border-transparent py-4 text-[15.5px] text-muted transition-colors hover:text-ink">
+            {t.short}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div>
+    {treatments.map((t, i) => (
+      <section id={t.slug} data-section={t.slug} class:list={['scroll-mt-36', i % 2 === 1 && 'bg-stone']}>
+      <div class="container-x grid items-start gap-10 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:py-20">
+        <div class:list={['relative overflow-hidden rounded-lg lg:sticky lg:top-40', i % 2 === 1 && 'lg:order-2']}>
+          <Photo src={treatmentPhotos[t.slug]} alt={t.name} ratio={4 / 4.2} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="max-lg:aspect-[4/3]!" />
+          <div class="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(19,28,27,0.85),rgba(19,28,27,0))] p-6 pt-20 sm:p-7 sm:pt-24">
+            <p class="font-serif text-[3.2rem] leading-none text-white/90 tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+            <p class="mt-2 text-[15px] font-semibold uppercase tracking-[0.12em] text-white/75">{t.tagline}</p>
+          </div>
+        </div>
+
+        <div class="min-w-0">
+          <p class="eyebrow">Treatment {String(i + 1).padStart(2, '0')} of {String(treatments.length).padStart(2, '0')}</p>
+          <h2 class="h2 mt-4">{t.name}</h2>
+          <p class="lead mt-5">{t.summary}</p>
+
+          <dl class="mt-6 grid grid-cols-2 border-y border-line text-[16px]">
+            <div class="py-4 pr-4"><dt class="text-muted">Visits</dt><dd class="mt-0.5 font-semibold text-ink">{t.visits}</dd></div>
+            <div class="border-l border-line py-4 pl-5"><dt class="text-muted">Each visit</dt><dd class="mt-0.5 font-semibold text-ink">{t.timePerVisit}</dd></div>
+          </dl>
+
+          <h3 class="eyebrow mt-8">You may need this if you have</h3>
+          <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {t.signs.slice(0, 4).map((s) => <li class="flex gap-3 text-[16.5px] text-ink"><span class="mt-[0.75em] h-px w-3 shrink-0 bg-ink/40"></span>{s}</li>)}
+          </ul>
+
+          <h3 class="eyebrow mt-8">How it is done</h3>
+          <ol class="mt-4 border-t border-line">
+            {t.steps.map((s, n) => (
+              <li class="grid grid-cols-[2.5rem_1fr] border-b border-line py-3.5 text-[16.5px]">
+                <span class="num">{String(n + 1).padStart(2, '0')}</span>
+                <span class="text-ink-soft"><span class="font-semibold text-ink">{s.title}.</span> {s.text}</span>
+              </li>
+            ))}
+          </ol>
+
+          <details class="group mt-6 border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 font-semibold text-ink transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+              Aftercare and common questions
+              <span class="relative h-3 w-3 shrink-0 text-muted" aria-hidden="true">
+                <span class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current"></span>
+                <span class="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0"></span>
+              </span>
+            </summary>
+            <div class="space-y-6 pb-8 pt-2 text-[16.5px] text-ink-soft">
+              <div class="space-y-3">{t.whatItIs.map((p) => <p>{p}</p>)}</div>
+              <div>
+                <p class="mb-2 font-semibold text-ink">Aftercare</p>
+                <ul class="space-y-1.5">{t.aftercare.map((a) => <li class="flex gap-3"><span class="mt-[0.75em] h-px w-3 shrink-0 bg-ink/40"></span>{a}</li>)}</ul>
+              </div>
+              {t.faqs.map((f) => <div><p class="font-semibold text-ink">{f.q}</p><p class="mt-1">{f.a}</p></div>)}
+            </div>
+          </details>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href={bookFor(t.name)} target="_blank" rel="noopener" class="btn btn-primary">Book an appointment</a>
+            <a href={estimateFor(t.name)} target="_blank" rel="noopener" class="link-arrow">Ask for a cost estimate <Icon name="arrow" class="h-4 w-4" /></a>
+          </div>
+        </div>
+      </div>
+      </section>
+    ))}
+  </div>
+
+  <CTABand title="Not sure which treatment you need?" text="Tell us your problem on WhatsApp, or send a photo, and we will guide you." photo={photos.hero} photoAlt="Dentist explaining a scan to a patient" />
+</BaseLayout>
+
+<script>
+  // Highlight the jump-bar chip for the section in view.
+  const chips = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-jump]')].map((a) => [a.dataset.jump!, a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const id = (e.target as HTMLElement).dataset.section!;
+      chips.forEach((a, key) => a.classList.toggle("is-current", key === id));
+      const chip = chips.get(id);
+      const bar = chip?.closest('ul');
+      if (chip && bar) bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('[data-section]').forEach((s) => io.observe(s));
+</script>

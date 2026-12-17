@@ -1,0 +1,105 @@
+---
+/**
+ * Treatment browser: an index of treatments on the left, a large photo stage on the right.
+ * All photos sit stacked in the stage and cross-fade, so switching is instant
+ * (they are fetched as soon as the page is idle, not when a tab is clicked).
+ */
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { treatments } from '../data/treatments';
+import { treatmentPhotos } from '../data/photos';
+import { bookFor } from '../lib/links';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+const total = pad(treatments.length - 1);
+---
+<div data-explorer class="grid gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
+  <div role="tablist" aria-label="Treatments" aria-orientation="vertical"
+       class="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:self-center lg:overflow-visible lg:border-t lg:border-line lg:px-0">
+    {treatments.map((t, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${t.slug}`}
+        aria-controls={`panel-${t.slug}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        class="group relative flex shrink-0 items-baseline gap-4 rounded-full border border-line px-4 py-2.5 text-left transition-colors aria-selected:border-ink aria-selected:bg-ink lg:rounded-none lg:border-0 lg:border-b lg:px-4 lg:py-[1.05rem] lg:aria-selected:border-line lg:aria-selected:bg-stone"
+      >
+        <span class="absolute inset-y-0 left-0 hidden w-[3px] bg-primary opacity-0 transition-opacity group-aria-selected:opacity-100 lg:block" aria-hidden="true"></span>
+        <span class="num hidden !text-muted transition-colors group-aria-selected:!text-primary lg:inline">{pad(i)}</span>
+        <span class="whitespace-nowrap text-[16px] font-medium text-ink-soft transition-colors group-hover:text-ink group-aria-selected:font-semibold group-aria-selected:text-white lg:whitespace-normal lg:text-[17px] lg:group-aria-selected:text-ink">{t.short}</span>
+        <Icon name="arrow" class="ml-auto hidden h-4 w-4 shrink-0 self-center text-primary opacity-0 transition-all group-aria-selected:translate-x-0.5 group-aria-selected:opacity-100 lg:block" />
+      </button>
+    ))}
+  </div>
+
+  <div class="relative isolate grid min-h-[560px] items-end overflow-hidden rounded-lg bg-footer text-white sm:min-h-[600px] lg:min-h-[620px]">
+    {treatments.map((t, i) => (
+      <div data-img={i} class:list={['absolute inset-0 -z-20 transition-[opacity,transform] duration-700 ease-out', i === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.04]']} aria-hidden="true">
+        <Photo src={treatmentPhotos[t.slug]} alt="" ratio={4 / 3} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 62vw, 100vw" eager={i === 0} class="aspect-auto!" />
+      </div>
+    ))}
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(19,28,27,0.96)_0%,rgba(19,28,27,0.82)_38%,rgba(19,28,27,0.25)_70%,rgba(19,28,27,0.1)_100%)]" aria-hidden="true"></div>
+    <p class="absolute right-5 top-5 rounded-full bg-black/35 px-3 py-1 font-serif text-[15px] tabular-nums text-white/90 backdrop-blur-sm sm:right-7 sm:top-6"><span data-count>01</span> / {total}</p>
+
+    {treatments.map((t, i) => (
+      <div
+        role="tabpanel"
+        id={`panel-${t.slug}`}
+        aria-labelledby={`tab-${t.slug}`}
+        data-panel={i}
+        class:list={['p-6 pt-48 sm:p-9 sm:pt-56 lg:p-11', i === 0 && 'is-active']}
+      >
+        <p class="eyebrow !text-white/70">{t.tagline}</p>
+        <h3 class="mt-3 font-serif text-[2.2rem] font-medium leading-[1.08] !text-white sm:text-[2.9rem]">{t.name}</h3>
+        <p class="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/80">{t.summary}</p>
+        <div class="mt-7 flex flex-col gap-6 border-t border-white/20 pt-6 sm:flex-row sm:items-end sm:justify-between">
+          <dl class="flex min-w-0 gap-7 text-[15.5px]">
+            <div class="max-w-[14rem]"><dt class="text-white/55">Visits</dt><dd class="mt-0.5 font-semibold">{t.visits}</dd></div>
+            <div class="shrink-0 border-l border-white/20 pl-7"><dt class="text-white/55">Each visit</dt><dd class="mt-0.5 whitespace-nowrap font-semibold">{t.timePerVisit}</dd></div>
+          </dl>
+          <div class="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={bookFor(t.name)} target="_blank" rel="noopener" class="btn btn-light">Book this treatment</a>
+            <a href={`/treatments#${t.slug}`} class="link-arrow !text-white !decoration-white/30 hover:!decoration-white">Details <Icon name="arrow" class="h-4 w-4" /></a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const imgs = [...root.querySelectorAll<HTMLElement>('[data-img]')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+
+    // Fetch every treatment photo once the page is idle, so tab switches never wait.
+    const warm = () => imgs.forEach((w) => { const im = w.querySelector('img'); if (im) im.loading = 'eager'; });
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warm, { timeout: 2500 });
+    else window.addEventListener('load', () => setTimeout(warm, 300));
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+      panels.forEach((p, n) => p.classList.toggle('is-active', n === i));
+      imgs.forEach((w, n) => {
+        w.classList.toggle('opacity-100', n === i); w.classList.toggle('scale-100', n === i);
+        w.classList.toggle('opacity-0', n !== i); w.classList.toggle('scale-[1.04]', n !== i);
+      });
+      if (count) count.textContent = String(i + 1).padStart(2, '0');
+      if (focus) tabs[i].focus();
+      const list = tabs[i].parentElement;
+      if (list && list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: 'smooth' });
+      }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+</script>

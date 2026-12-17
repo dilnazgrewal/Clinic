@@ -1,0 +1,82 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { whatsappLink, telLink } from '../lib/links';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/treatments', label: 'Treatments' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+---
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+  <div class="container-x flex h-[72px] items-center justify-between gap-4">
+    <Logo />
+
+    <nav class="hidden lg:block" aria-label="Main">
+      <ul class="flex items-center gap-9">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'text-[16px] font-medium transition-colors',
+                isActive(item.href) ? 'text-ink underline decoration-ink/40 underline-offset-[10px]' : 'text-ink-soft hover:text-ink',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={telLink} class="hidden px-3 py-2 text-[16px] text-ink-soft transition-colors hover:text-ink md:inline-flex">Call</a>
+      <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn-primary hidden !py-2.5 sm:inline-flex">Book appointment</a>
+      <button
+        type="button"
+        class="grid h-11 w-11 place-items-center rounded-md text-ink lg:hidden"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        id="menu-toggle"
+      >
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" class="icon-open h-6 w-6" />
+        <Icon name="close" class="icon-close hidden h-6 w-6" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-line bg-paper lg:hidden">
+    <nav class="container-x py-2" aria-label="Mobile">
+      <ul class="divide-y divide-line">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['flex items-center justify-between py-4 font-serif text-[1.35rem]', isActive(item.href) ? 'text-ink' : 'text-ink-soft']}
+            >
+              {item.label}
+              <Icon name="arrow" class="h-4 w-4 text-muted" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const panel = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    panel?.classList.toggle('hidden', open);
+    btn.querySelector('.icon-open')?.classList.toggle('hidden', !open);
+    btn.querySelector('.icon-close')?.classList.toggle('hidden', open);
+  });
+</script>
