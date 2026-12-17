@@ -13,8 +13,8 @@ export const clinic = {
 
   // Contact. TODO: real numbers.
   /** Shown on buttons, e.g. '+91 98765 43210'. null = buttons just say "Call". */
-  phoneDisplay: null as null | string,
-  phoneTel: '+910000000000',
+  phoneDisplay: '+91 70060 65776' as null | string,
+  phoneTel: '+917006065776',
   /** WhatsApp number in international format, digits only (no +, spaces or dashes). */
   whatsapp: '917006065776',
   whatsappDisplay: '+91 70060 65776',
